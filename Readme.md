@@ -5,6 +5,10 @@ Este projeto faz parte do meu ecossistema de portfólio técnico focado em arqui
 
 Sistemas de auditoria tradicionais tratam falhas operacionais em silos isolados, impedindo que a liderança enxergue o efeito cascata de pequenas ocorrências. Esta API demonstra como centralizar checklists e não-conformidades fragmentadas (Logística, Segurança, Compliance) e tratá-las de forma unificada através de um motor de IA agnóstico, transformando dados brutos em decisões estratégicas.
 
+## Captura do dashboard
+
+![Dashboard executivo de análise de riscos](screenshots/dashboard.png)
+
 ---
 
 ## 🎯 Diferencial Técnico e de Negócio (Visão Content-Negotiation)
