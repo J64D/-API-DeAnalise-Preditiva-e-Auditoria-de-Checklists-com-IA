@@ -16,7 +16,7 @@ export class BoardController {
       if (!acceptsHtml) {
         return res.status(200).json({
           metodologia: "ISO 31000 - Gestão de Riscos Integrados",
-          data_analise: "2026-07-09",
+          data_analise: new Date().toISOString().slice(0, 10),
           total_nao_conformidades_analisadas: nonConformities.length,
           matriz_risco: {
             criticidade: assessment.nivel_criticidade,
@@ -30,7 +30,7 @@ export class BoardController {
       // Se for o navegador, apenas chama a função de renderização passando as propriedades
       const htmlDashboard = renderDashboard({
         metodologia: "ISO 31000 - Gestão de Riscos Integrados",
-        data_analise: "2026-07-09",
+        data_analise: new Date().toISOString().slice(0, 10),
         total_nao_conformidades_analisadas: nonConformities.length,
         criticidade: assessment.nivel_criticidade,
         score_final: scoreFinal,

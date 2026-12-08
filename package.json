@@ -9,17 +9,13 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
-    "@types/jest": "^30.0.0",
     "@types/node": "^26.1.1",
-    "jest": "^30.4.2",
-    "ts-jest": "^29.4.11",
     "tsx": "^4.23.0",
     "typescript": "^7.0.2"
-    
-  },"scripts": {
-  "dev": "tsx watch src/server.ts",
-  "build": "tsc",
-  "start": "node dist/server.js"
-}
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
   }
-
+}

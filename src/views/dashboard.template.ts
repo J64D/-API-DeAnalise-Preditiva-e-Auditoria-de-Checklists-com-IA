@@ -20,10 +20,10 @@ export function renderDashboard({
   dados_origem
 }: DashboardProps): string {
   const badgeColor = criticidade === 'CRITICO' || criticidade === 'ALTO' ? '#ff7b72' : '#f0883e';
+  const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 
-  // Transforma quebras de linha e marcações básicas de Markdown para exibição HTML
-  const formattedTransversal = assessment.analise_transversal.replace(/\n/g, '<br>');
-  const formattedAction = assessment.acao_preventiva_imediata.replace(/\n/g, '<br>');
+  const formattedTransversal = escapeHtml(assessment.analise_transversal).replace(/\n/g, '<br>');
+  const formattedAction = escapeHtml(assessment.acao_preventiva_imediata).replace(/\n/g, '<br>');
 
   return `
   <!DOCTYPE html>
@@ -63,15 +63,17 @@ export function renderDashboard({
       <div class="header">
         <div>
           <h1>Painel de Análise Preditiva de Riscos</h1>
-          <div style="font-size: 13px; color: #8b949e; margin-top: 5px;">Metodologia Baseada na Diretriz Governamental <strong>${metodologia}</strong></div>
+          <div style="font-size: 13px; color: #8b949e; margin-top: 5px;">Metodologia Baseada na Diretriz Governamental <strong>${escapeHtml(metodologia)}</strong></div>
         </div>
-        <div class="meta-badge">Data da Análise: <strong>${data_analise}</strong></div>
+        <div class="meta-badge">Data da Análise: <strong>${escapeHtml(data_analise)}</strong></div>
       </div>
+
+      ${assessment.origem === 'fallback' ? '<div role="status" style="margin-bottom:18px;padding:12px 16px;border:1px solid #8b5e20;border-radius:8px;background:#2b2115;color:#f0b45d;font-size:13px">Análise demonstrativa: o serviço de IA não respondeu. Verifique GROQ_API_KEY antes de usar os resultados.</div>' : ''}
 
       <div class="grid-summary">
         <div class="card risk-status">
           <div class="section-title" style="border:none; padding:0;">Criticidade do Cenário</div>
-          <div class="criticidade-tag">${criticidade}</div>
+          <div class="criticidade-tag">${escapeHtml(criticidade)}</div>
           <div class="score-sub">Score Agregado: <strong>${score_final} / 25</strong></div>
           <div style="font-size: 11px; color: #8b949e; margin-top: 15px;">Métrica: Impacto (${assessment.impacto_score}) × Probabilidade (${assessment.probabilidade_score})</div>
         </div>
@@ -102,11 +104,11 @@ export function renderDashboard({
         <tbody>
           ${dados_origem.map(audit => `
             <tr>
-              <td style="font-family: monospace; color: #58a6ff;">${audit.id_auditoria}</td>
-              <td><span class="badge-sector">${audit.setor}</span></td>
-              <td style="font-weight: 500;">${audit.item_controle}</td>
-              <td style="color: #8b949e; line-height: 1.4;">${audit.evidencia_descrita}</td>
-              <td><span class="status-alert">● ${audit.status.replace('_', ' ')}</span></td>
+              <td style="font-family: monospace; color: #58a6ff;">${escapeHtml(audit.id_auditoria)}</td>
+              <td><span class="badge-sector">${escapeHtml(audit.setor)}</span></td>
+              <td style="font-weight: 500;">${escapeHtml(audit.item_controle)}</td>
+              <td style="color: #8b949e; line-height: 1.4;">${escapeHtml(audit.evidencia_descrita)}</td>
+              <td><span class="status-alert">● ${escapeHtml(audit.status.replace('_', ' '))}</span></td>
             </tr>
           `).join('')}
         </tbody>
