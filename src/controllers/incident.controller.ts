@@ -1,14 +1,12 @@
 import { Request, Response } from 'express';
 import { AIService } from '../services/ai.service.js';
 import { mockAudits } from '../utils/mockData.js';
-import { z } from 'zod';
-
-const requestSchema = z.object({ id_auditoria: z.string().trim().min(1).max(40) });
+import { riskAnalysisInput } from '../validation/risk-analysis.input.js';
 
 export class IncidentController {
   static async analyzeSingle(req: Request, res: Response) {
     try {
-      const parsed = requestSchema.safeParse(req.body);
+      const parsed = riskAnalysisInput.safeParse(req.body);
       if (!parsed.success) {
         return res.status(400).json({ error: 'Informe um id_auditoria válido.' });
       }
