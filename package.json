@@ -14,6 +14,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.1.1",
     "@types/pg": "^8.23.1",
+    "c8": "^12.0.0",
     "tsx": "^4.23.0",
     "typescript": "^7.0.2"
   },
@@ -21,7 +22,8 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "test:coverage": "c8 --reporter=text --reporter=lcov --include='src/**/*.ts' npm test"
   },
   "name": "api-analise-preditiva",
   "version": "1.0.0",

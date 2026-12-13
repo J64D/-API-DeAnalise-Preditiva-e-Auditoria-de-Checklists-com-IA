@@ -44,6 +44,8 @@ de exemplo em memória; com ela, persiste no PostgreSQL e semeia na inicializaç
 
 ## 🧪 Qualidade
 
+![Cobertura de testes](https://img.shields.io/badge/cobertura-78%25-brightgreen) — medida com c8 sobre `src/` (linhas), reproduzível com `npm run test:coverage`.
+
 - Testes automatizados (`npm test`): validação de entrada, fallback de IA,
   escape de HTML, JWT (assinatura/expiração/adulteração), scrypt e login/RBAC.
 - CI no GitHub Actions a cada push; logs JSON estruturados; erros padronizados.
