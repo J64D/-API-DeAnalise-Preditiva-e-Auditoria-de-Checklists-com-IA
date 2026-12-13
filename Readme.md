@@ -1,6 +1,9 @@
 # 📊 API de Auditoria Preditiva e Gestão de Riscos Transversais (ISO 31000)
 ### 🚀 Desenvolvido por Jarod "J64D" da Silva Pereira — Portfólio de Engenharia
 
+**Demo ao vivo:** https://api-analise-preditiva.onrender.com
+
+
 Este projeto faz parte do meu ecossistema de portfólio técnico focado em arquiteturas corporativas de alto desempenho, unindo **Node.js**, **TypeScript** e **Inteligência Artificial Preditiva** para resolver desafios críticos de governança corporativa sob a ótica da **ISO 31000**.
 
 Sistemas de auditoria tradicionais tratam falhas operacionais em silos isolados, impedindo que a liderança enxergue o efeito cascata de pequenas ocorrências. Esta API demonstra como centralizar checklists e não-conformidades fragmentadas (Logística, Segurança, Compliance) e tratá-las de forma unificada através de um motor de IA agnóstico, transformando dados brutos em decisões estratégicas.
