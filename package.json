@@ -4,6 +4,8 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -16,7 +18,13 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-  "start": "node dist/server.js",
-  "test": "tsx --test test/*.test.ts"
+    "start": "node dist/server.js",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "name": "api-analise-preditiva",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
   }
 }
