@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { AIService } from '../services/ai.service.js';
-import { mockAudits } from '../utils/mockData.js';
+import { auditsRepository } from '../db/audits.repository.js';
 import { riskAnalysisInput } from '../validation/risk-analysis.input.js';
 
 export class IncidentController {
@@ -13,7 +13,7 @@ export class IncidentController {
       const { id_auditoria } = parsed.data;
       
       // Busca o item dentro do array atualizado de auditorias
-      const auditItem = mockAudits.find(item => item.id_auditoria === id_auditoria);
+      const auditItem = await auditsRepository.findById(id_auditoria);
 
       if (!auditItem) {
         return res.status(404).json({ error: 'Registro de auditoria não localizado.' });

@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 import { AIService } from '../services/ai.service.js';
-import { mockAudits } from '../utils/mockData.js';
+import { auditsRepository } from '../db/audits.repository.js';
 import { renderDashboard } from '../views/dashboard.template.js'; // Importa a nossa view
 
 export class BoardController {
   static async getExecutiveSummary(req: Request, res: Response) {
     try {
-      const nonConformities = mockAudits.filter(audit => audit.status === 'NAO_CONFORME');
+      const nonConformities = await auditsRepository.listNonConformities();
       const assessment = await AIService.evaluateMetrics(nonConformities);
 
       const scoreFinal = assessment.impacto_score * assessment.probabilidade_score;
