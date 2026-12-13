@@ -8,6 +8,48 @@ Este projeto faz parte do meu ecossistema de portfólio técnico focado em arqui
 
 Sistemas de auditoria tradicionais tratam falhas operacionais em silos isolados, impedindo que a liderança enxergue o efeito cascata de pequenas ocorrências. Esta API demonstra como centralizar checklists e não-conformidades fragmentadas (Logística, Segurança, Compliance) e tratá-las de forma unificada através de um motor de IA agnóstico, transformando dados brutos em decisões estratégicas.
 
+
+## 🔐 Autenticação (JWT) e autorização (RBAC)
+
+Login em `POST /api/v1/auth/login` emite JWT Bearer (1h). Papéis: `viewer < auditor < admin`.
+
+| Rota | Papel mínimo |
+| --- | --- |
+| `GET /api/v1/board/executive-summary` | viewer |
+| `POST /api/v1/risk/analyze` | auditor |
+| `POST /api/v1/audits` | auditor |
+| `GET /api/v1/auth/me` | qualquer autenticado |
+| `GET /api/v1/health`, `/docs` | público |
+
+Usuários demo (troque em produção): `admin@demo.local`/`admin1234`,
+`auditor@demo.local`/`auditor1234`, `viewer@demo.local`/`viewer1234`.
+Senhas com scrypt + salt; `x-api-key` legado segue aceito como admin.
+
+```bash
+TOKEN=$(curl -s -X POST https://api-analise-preditiva.onrender.com/api/v1/auth/login \
+  -H 'content-type: application/json' \
+  -d '{"email":"admin@demo.local","password":"admin1234"}' | jq -r .token)
+curl https://api-analise-preditiva.onrender.com/api/v1/board/executive-summary \
+  -H "authorization: Bearer $TOKEN"
+```
+
+## 🐳 Rodar com Docker (ambiente reproduzível)
+
+```bash
+docker compose up --build   # API em :3000 + PostgreSQL 17 com healthcheck
+```
+
+Sem Docker: `npm install && npm run dev` (sem `DATABASE_URL`, roda com dados
+de exemplo em memória; com ela, persiste no PostgreSQL e semeia na inicialização).
+
+## 🧪 Qualidade
+
+- Testes automatizados (`npm test`): validação de entrada, fallback de IA,
+  escape de HTML, JWT (assinatura/expiração/adulteração), scrypt e login/RBAC.
+- CI no GitHub Actions a cada push; logs JSON estruturados; erros padronizados.
+- Decisões arquiteturais e limitações conhecidas:
+  [docs/adr/0001-arquitetura-e-decisoes.md](docs/adr/0001-arquitetura-e-decisoes.md)
+
 ## Captura do dashboard
 
 ![Dashboard executivo de análise de riscos](screenshots/dashboard.png)
