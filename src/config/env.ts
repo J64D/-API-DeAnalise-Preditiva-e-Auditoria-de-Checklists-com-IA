@@ -4,6 +4,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   GROQ_API_KEY: z.string().optional(),
   GROQ_MODEL: z.string().default('llama3-8b-8192'),
+  DATABASE_URL: z.string().url().optional(),
   ALLOWED_ORIGINS: z.string().default('http://localhost:4173,http://localhost:5173'),
   API_TOKEN: z.string().optional(),
 });
