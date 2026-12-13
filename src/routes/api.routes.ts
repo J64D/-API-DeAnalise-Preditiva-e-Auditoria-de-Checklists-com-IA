@@ -1,12 +1,16 @@
 import { Router } from 'express';
 import { IncidentController } from '../controllers/incident.controller.js';
 import { BoardController } from '../controllers/board.controller.js';
+import { requireApiToken } from '../middleware/auth.js';
+import { openApiSpec, swaggerHtml } from '../docs/openapi.js';
 
-// Alteração aqui: exportando a constante diretamente
 export const apiRoutes = Router();
 
-// Endpoint para analisar o score de risco individual
-apiRoutes.post('/risk/analyze', IncidentController.analyzeSingle);
+apiRoutes.get('/health', (_req, res) => {
+  res.status(200).json({ status: 'ok', service: 'api-analise-preditiva', timestamp: new Date().toISOString() });
+});
+apiRoutes.get('/openapi.json', (_req, res) => res.status(200).json(openApiSpec));
+apiRoutes.get('/docs', (_req, res) => res.status(200).type('html').send(swaggerHtml));
 
-// Endpoint estratégico do diferencial do Board (Visão Holística)
-apiRoutes.get('/board/executive-summary', BoardController.getExecutiveSummary);
+apiRoutes.post('/risk/analyze', requireApiToken, IncidentController.analyzeSingle);
+apiRoutes.get('/board/executive-summary', requireApiToken, BoardController.getExecutiveSummary);
