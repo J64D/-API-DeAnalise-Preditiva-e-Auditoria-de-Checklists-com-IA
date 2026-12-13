@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { z } from 'zod';
-import { ChecklistAudit } from '../utils/mockData.js';
+import { ChecklistAudit } from '../utils/seedData.js';
 
 export interface RiskAnalysisResult {
   nivel_criticidade: "BAIXO" | "MEDIO" | "ALTO" | "CRITICO";
